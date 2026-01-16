@@ -1,0 +1,145 @@
+{
+ "cells": [
+  {
+   "cell_type": "code",
+   "execution_count": 1,
+   "id": "0a452ad0-eda4-48aa-a0cb-93b40bb74f56",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "---------Beckett Pizza Plaza 4-for-3 Offer-------\n"
+     ]
+    },
+    {
+     "name": "stdin",
+     "output_type": "stream",
+     "text": [
+      "Enter the pizza price #1:  100\n",
+      "Enter the pizza price #2:  100\n",
+      "Enter the pizza price #3:  pepe\n"
+     ]
+    },
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Invalid input: could not convert string to float: 'pepe'\n"
+     ]
+    },
+    {
+     "name": "stdin",
+     "output_type": "stream",
+     "text": [
+      "Enter the pizza price #3:  0\n"
+     ]
+    },
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Price must be greater than 0\n"
+     ]
+    },
+    {
+     "name": "stdin",
+     "output_type": "stream",
+     "text": [
+      "Enter the pizza price #3:  90\n",
+      "Enter the pizza price #4:  90\n"
+     ]
+    },
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Order Total is $290.00, a fabulous discount of 24%!\n"
+     ]
+    }
+   ],
+   "source": [
+    "def display_result(discount_percentage,final_total):\n",
+    "    print(f\"Order Total is ${final_total:.2f}, a fabulous discount of {discount_percentage}%!\")\n",
+    "\n",
+    "def calculate_discount_percentage(cheapest_price,original_total):\n",
+    "    discount_percentage=(cheapest_price/original_total)*100\n",
+    "    discount_percentage=round(discount_percentage)\n",
+    "    final_total=original_total-cheapest_price\n",
+    "    display_result(discount_percentage,final_total)\n",
+    "    \n",
+    "\n",
+    "def find_cheapest(pizza_prices,original_total):\n",
+    "    cheapest_price=pizza_prices[0]\n",
+    "    for prices in pizza_prices:\n",
+    "        if prices<cheapest_price:\n",
+    "            cheapest_price=prices\n",
+    "    calculate_discount_percentage(cheapest_price,original_total)\n",
+    "        \n",
+    "   \n",
+    "\n",
+    "       \n",
+    "def calculate_total(pizza_prices):\n",
+    "    orginal_total=0\n",
+    "    for prices in pizza_prices:\n",
+    "        orginal_total+=prices\n",
+    "    find_cheapest(pizza_prices,orginal_total)\n",
+    "   \n",
+    "\n",
+    "def take_price_input(pizza_prices):\n",
+    "    pizza_count=1\n",
+    "    while pizza_count<=4:\n",
+    "        try:\n",
+    "            price=float(input(f\"Enter the pizza price #{pizza_count}: \"))\n",
+    "            if price>0:\n",
+    "                pizza_prices.append(price)\n",
+    "                pizza_count+=1\n",
+    "            else:\n",
+    "                print(\"Price must be greater than 0\")\n",
+    "            \n",
+    "        except ValueError as e:\n",
+    "            print(f\"Invalid input: {e}\")\n",
+    "    \n",
+    "    calculate_total(pizza_prices)\n",
+    "\n",
+    "def main():\n",
+    "    print(\"---------Beckett Pizza Plaza 4-for-3 Offer-------\")\n",
+    "    pizza_prices=[]\n",
+    "    take_price_input(pizza_prices)\n",
+    "    \n",
+    "if __name__ == \"__main__\":\n",
+    "    main()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "04f7420e-a56b-4552-9cc1-126d3eaeb51a",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3 (ipykernel)",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.13.9"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
